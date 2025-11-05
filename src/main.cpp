@@ -1,10 +1,15 @@
 #include "raylib.h"
 #include <vector>
+#include <string>
 
-const int screenWidth = 1000;
-const int screenHeight = 1080;
+int screenWidth = 1000;
+int screenHeight = 1000;
+int grindsize = 200;
+int offset = 20;
 
 std::vector<std::vector<int>> playfield(4, std::vector<int>(4, 0));
+
+void DrawGrid(int posionX, int posionY, int score);
 
 int main() {
   
@@ -14,10 +19,27 @@ int main() {
   while (!WindowShouldClose()) {
     BeginDrawing();
     ClearBackground(RAYWHITE);
+
+    for (int i = 0; i < 4; i++)
+    {
+      for (int j = 0; j < 4; j++)
+      {
+        DrawGrid(70 + j * (grindsize + offset), 70 + i * (grindsize + offset), playfield[i][j]);
+      }
+      
+    }
+    
     EndDrawing();
   }
 
   CloseWindow();
 
   return 0;
+}
+
+void DrawGrid(int posionX, int posionY, int score) {
+  std::string point = std::to_string(score);
+  char const* pointChar = point.c_str();
+  DrawRectangle(posionX, posionY, grindsize, grindsize, SKYBLUE);
+  DrawText(pointChar, posionX + grindsize / 2, posionY + grindsize / 2, 60, WHITE);
 }
