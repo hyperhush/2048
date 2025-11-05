@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include <vector>
 
-const int screenWidth = 1920;
+const int screenWidth = 1000;
 const int screenHeight = 1080;
 
 std::vector<std::vector<int>> playfield(4, std::vector<int>(4, 0));
