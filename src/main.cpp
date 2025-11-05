@@ -40,6 +40,7 @@ int main() {
 void DrawGrid(int posionX, int posionY, int score) {
   std::string point = std::to_string(score);
   char const* pointChar = point.c_str();
+  int charwidth = MeasureText(pointChar, 60);
   DrawRectangle(posionX, posionY, grindsize, grindsize, SKYBLUE);
-  DrawText(pointChar, posionX + grindsize / 2, posionY + grindsize / 2, 60, WHITE);
+  DrawText(pointChar, posionX + grindsize / 2 - charwidth / 2, posionY + grindsize / 2 - 30, 60, WHITE);
 }
