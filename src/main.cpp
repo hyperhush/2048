@@ -28,6 +28,10 @@ std::map<int, Color> score_block_color = {
 void DrawGrid(int posionX, int posionY, int score);
 void GenerateNewBlock();
 void InitGame();
+bool MoveBlockUP();
+bool MoveBlockDOWN();
+bool MoveBlockLEFT();
+bool MoveBlockRIGHT();
 
 int main() {
   
@@ -48,6 +52,36 @@ int main() {
       }
       
     }
+
+    if (IsKeyPressed(KEY_UP))
+    {
+      if (MoveBlockUP())
+      {
+        GenerateNewBlock();
+      }
+    }
+    else if (IsKeyPressed(KEY_DOWN))
+    {
+      if (MoveBlockDOWN())
+      {
+        GenerateNewBlock();
+      }
+    }
+    else if (IsKeyPressed(KEY_LEFT))
+    {
+      if (MoveBlockLEFT())
+      {
+        GenerateNewBlock();
+      }
+    }
+    else if (IsKeyPressed(KEY_RIGHT))
+    {
+      if (MoveBlockRIGHT())
+      {
+        GenerateNewBlock();
+      }
+    }
+    
     
     EndDrawing();
   }
@@ -58,6 +92,15 @@ int main() {
 }
 
 void InitGame(){
+  for (int i = 0; i < 4; i++)
+  {
+    for (int j = 0; j < 4; j++)
+    {
+      playfield[i][j] = 0;
+    }
+    
+  }
+
   GenerateNewBlock();
   GenerateNewBlock();
 }
@@ -96,4 +139,136 @@ void GenerateNewBlock(){
   int col = empty_block[randomIndex].second;
   playfield[row][col] = 2;
   
+}
+
+bool MoveBlockUP(){
+  bool moved = false;
+
+  for (int colume = 0; colume < 4; colume++)
+  {
+    for (int row = 1; row < 4; row++)
+    {
+      if (playfield[row][colume] != 0)
+      {
+        int targetRow = row;
+        while (targetRow > 0 && playfield[targetRow - 1][colume] == 0)
+        {
+          targetRow--;
+        }
+        if (targetRow != row)
+        {
+          playfield[targetRow][colume] = playfield[row][colume];
+          playfield[row][colume] = 0;
+          moved = true;
+        }
+        if (targetRow > 0 && playfield[targetRow - 1][colume] == playfield[targetRow][colume]) {
+          playfield[targetRow - 1][colume] *= 2;
+          playfield[targetRow][colume] = 0;
+          moved = true;
+        }
+      }
+    }
+    
+  }
+  
+  return moved;
+}
+
+bool MoveBlockDOWN(){
+  bool moved = false;
+
+  for (int colume = 0; colume < 4; colume++)
+  {
+    for (int row = 2; row >= 0; row--)
+    {
+      if (playfield[row][colume] != 0)
+      {
+        int targetRow = row;
+        while (targetRow < 3 && playfield[targetRow + 1][colume] == 0)
+        {
+          targetRow++;
+        }
+        if (targetRow != row)
+        {
+          playfield[targetRow][colume] = playfield[row][colume];
+          playfield[row][colume] = 0;
+          moved = true;
+        }
+        if (targetRow < 3 && playfield[targetRow + 1][colume] == playfield[targetRow][colume]) {
+          playfield[targetRow + 1][colume] *= 2;
+          playfield[targetRow][colume] = 0;
+          moved = true;
+        }
+      }
+    }
+    
+  }
+  
+  return moved;
+}
+
+bool MoveBlockLEFT(){
+  bool moved = false;
+
+  for (int row = 0; row < 4; row++)
+  {
+    for (int colume = 1; colume < 4; colume++)
+    {
+      if (playfield[row][colume] != 0)
+      {
+        int targetColume = colume;
+        while (targetColume > 0 && playfield[row][targetColume - 1] == 0)
+        {
+          targetColume--;
+        }
+        if (targetColume != colume)
+        {
+          playfield[row][targetColume] = playfield[row][colume];
+          playfield[row][colume] = 0;
+          moved = true;
+        }
+        if (targetColume > 0 && playfield[row][targetColume - 1] == playfield[row][targetColume]) {
+          playfield[row][targetColume - 1] *= 2;
+          playfield[row][targetColume] = 0;
+          moved = true;
+        }
+      }
+    }
+    
+  }
+  
+  return moved;
+}
+
+bool MoveBlockRIGHT(){
+  bool moved = false;
+
+  for (int row = 0; row < 4; row++)
+  {
+    for (int colume = 2; colume >= 0; colume--)
+    {
+      if (playfield[row][colume] != 0)
+      {
+        int targetColume = colume;
+        while (targetColume < 3 && playfield[row][targetColume + 1] == 0)
+        {
+          targetColume++;
+        }
+        if (targetColume != colume)
+        {
+          playfield[row][targetColume] = playfield[row][colume];
+          playfield[row][colume] = 0;
+          moved = true;
+        }
+        if (targetColume < 3 && playfield[row][targetColume + 1] == playfield[row][targetColume]) {
+          playfield[row][targetColume + 1] *= 2;
+          playfield[row][targetColume] = 0;
+          moved = true;
+        }
+      }
+    }
+    
+  }
+  
+  return moved;
 }
