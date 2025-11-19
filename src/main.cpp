@@ -8,6 +8,7 @@ int screenWidth = 1000;
 int screenHeight = 1000;
 const int grindsize = 200;
 const int offset = 20;
+enum gamestate {PLAYING, WIN, LOSE};
 
 std::vector<std::vector<int>> playfield(4, std::vector<int>(4, 0));
 std::map<int, Color> score_block_color = {
@@ -24,10 +25,12 @@ std::map<int, Color> score_block_color = {
   {1024, {168,77,158,225}},
   {2048, {0,0,0,225}}
 };
+gamestate state = PLAYING;
 
 void DrawGrid(int posionX, int posionY, int score);
 void GenerateNewBlock();
 void InitGame();
+void CheckGameState();
 bool MoveBlockUP();
 bool MoveBlockDOWN();
 bool MoveBlockLEFT();
@@ -81,6 +84,21 @@ int main() {
         GenerateNewBlock();
       }
     }
+
+    CheckGameState();
+    
+    if (state == WIN)
+    {
+      DrawText("You Win!", screenWidth / 2 - 100, screenHeight / 2 - 50, 500, WHITE);
+      WaitTime(2);
+      InitGame();
+    }
+    else if (state == LOSE)
+    {
+      DrawText("You Lose!", screenWidth / 2 - 100, screenHeight / 2 - 50, 500, BLACK);
+      WaitTime(2);
+      InitGame();
+    }
     
     
     EndDrawing();
@@ -92,6 +110,9 @@ int main() {
 }
 
 void InitGame(){
+
+  state = PLAYING;
+
   for (int i = 0; i < 4; i++)
   {
     for (int j = 0; j < 4; j++)
@@ -138,6 +159,49 @@ void GenerateNewBlock(){
   int row = empty_block[randomIndex].first;
   int col = empty_block[randomIndex].second;
   playfield[row][col] = 2;
+  
+}
+
+void CheckGameState(){
+  bool isFull = true;
+  bool isWin = false;
+  
+  for (int i = 0; i < 4; i++)
+  {
+    for (int j = 0; j < 4; j++)
+    {
+      if (playfield[i][j] == 2048)
+      {
+        isWin = true;
+        break;
+      }
+      
+    }
+    
+  }
+  
+  for (int i = 0; i < 4; i++)
+  {
+    for (int j = 0; j < 4; j++)
+    {
+      if (playfield[i][j] == 0)
+      {
+        isFull = false;
+        break;
+      }
+      
+    }
+    
+  }
+
+  if (isFull == true)
+  {
+    state = LOSE;
+  }
+  if (isWin == true)
+  {
+    state = WIN;
+  }
   
 }
 

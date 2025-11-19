@@ -50,6 +50,8 @@
         "variant": "cpp",
         "map": "cpp",
         "cerrno": "cpp",
-        "climits": "cpp"
+        "climits": "cpp",
+        "ios": "cpp",
+        "cstdbool": "cpp"
     }
 }
