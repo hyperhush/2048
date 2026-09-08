@@ -39,3 +39,10 @@
 
 # debug information files
 *.dwo
+
+# IDE
+.vs/
+
+# CMake / vcpkg
+/build/
+/vcpkg_installed/
