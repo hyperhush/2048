@@ -46,3 +46,4 @@
 # CMake / vcpkg
 /build/
 /vcpkg_installed/
+/build.bat
